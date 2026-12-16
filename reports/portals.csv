@@ -1,0 +1,10 @@
+campus,host,before,after,label
+BINUS,binusmaya.binus.ac.id,0.38238451110841953,0.08339646574692526,Risiko rendah
+UI,academic.ui.ac.id,0.05956224579601081,0.01772678360971015,Risiko rendah
+UGM,simaster.ugm.ac.id,0.2344086524811997,0.030868540060384635,Risiko rendah
+UNDIP,sso.undip.ac.id,0.13189292911615902,0.022172729499194344,Risiko rendah
+ITB,akademik.itb.ac.id,0.11811296048749206,0.023292639887651692,Risiko rendah
+IPB,studentportal.ipb.ac.id,0.3635555823194858,0.0916707155631176,Risiko rendah
+UNAIR,cybercampus.unair.ac.id,0.2542739427937105,0.06187924848173495,Risiko rendah
+Unpad,v2-students.unpad.ac.id,0.25258147729014696,0.20880024545769105,Risiko rendah
+ITS,my.its.ac.id,0.029401428399915632,0.004893874870713879,Risiko rendah

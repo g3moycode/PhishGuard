@@ -1,0 +1,24 @@
+{
+  "included_rows": 6955,
+  "model": "V6 • BRF + portal akademik",
+  "threshold": 0.3,
+  "metrics": {
+    "part": "audit",
+    "version": "new",
+    "inference_ms": 0.005398235945334,
+    "n": 6955,
+    "threshold": 0.3,
+    "accuracy": 0.896764917325665,
+    "precision_phishing": 0.8948252688172043,
+    "recall_phishing": 0.8679921773142112,
+    "f1_phishing": 0.8812045003309067,
+    "roc_auc": 0.9611601906398118,
+    "pr_auc": 0.953401493899683,
+    "fpr": 0.0805248263442243,
+    "fnr": 0.1320078226857887,
+    "tn": 3574,
+    "fp": 313,
+    "fn": 405,
+    "tp": 2663
+  }
+}

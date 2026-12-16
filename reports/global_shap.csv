@@ -1,0 +1,83 @@
+feature,label,mean_abs_shap
+path_6,Pola 6 byte pada jalur dan parameter,1.3341323996167485
+host_4,Pola 4 byte pada nama host,0.926093112709915
+host_6,Pola 6 byte pada nama host,0.8638817427680163
+explicit_http,Keterangan HTTP pada URL,0.8266950669338305
+path_4,Pola 4 byte pada jalur dan parameter,0.8066621146912566
+path_9,Pola 9 byte pada jalur dan parameter,0.47917992953448874
+host_3,Pola 3 byte pada nama host,0.24187165516779077
+host_9,Pola 9 byte pada nama host,0.23434339772659343
+url_length,Panjang teks URL,0.18473377045051892
+path_2,Pola 2 byte pada jalur dan parameter,0.169425840744488
+path_3,Pola 3 byte pada jalur dan parameter,0.1386619557358778
+hostname_longest_label,Bagian hostname terpanjang,0.1341308028108712
+host_2,Pola 2 byte pada nama host,0.11457066939563296
+hostname_length,Panjang hostname,0.11402288208387715
+domain_length,Panjang nama domain,0.10844015947015335
+longest_word,Potongan kata terpanjang,0.06922420346310051
+word_count,Jumlah potongan kata,0.06429138189965548
+subdomain_length,Panjang subdomain,0.06279261156947177
+url_special_ratio,Proporsi simbol pada URL,0.04938721995990151
+subdomain_count,Jumlah subdomain,0.049086323978864435
+path_depth,Jumlah bagian path,0.04268138951655662
+path_length,Panjang path,0.03813607290968988
+tld,tld,0.03762884283183803
+path_entropy,Keragaman karakter path,0.0348880872533385
+url_entropy,Keragaman karakter URL,0.03414016556668927
+domain_entropy,Keragaman karakter domain,0.031002294362614823
+path_longest_segment,Bagian path terpanjang,0.029381684691737367
+hostname_entropy,Keragaman karakter hostname,0.029083464223413708
+path_underscores,Garis bawah pada path,0.02877908002273519
+hostname_vowel_ratio,Proporsi vokal pada hostname,0.02783399786872845
+url_digit_ratio,Proporsi angka pada URL,0.025313802549625203
+query_uppercase_ratio,Huruf kapital pada parameter,0.02426037535586511
+hostname_special_ratio,Proporsi simbol pada hostname,0.023724861171741697
+path_dots,Titik pada path,0.020768744663742837
+path_digit_ratio,Proporsi angka pada path,0.02069540779551001
+tld_length,Panjang akhiran domain,0.019053175204130336
+query_special_ratio,Proporsi simbol pada parameter,0.01563774439877064
+security_word_count,Kata terkait akses atau verifikasi,0.015598713076103499
+path_special_ratio,Proporsi simbol pada path,0.012737773100100942
+query_equals,Tanda sama dengan pada parameter,0.012361177871314188
+hostname_dots,Titik pada hostname,0.01235951756769585
+query_length,Panjang parameter URL,0.010757249493781273
+hostname_hyphens,Tanda hubung pada hostname,0.010497635449103352
+script_extension,Ekstensi halaman skrip,0.009793575555915595
+hostname_digit_ratio,Proporsi angka pada hostname,0.009378878947905227
+path_longest_word,Kata terpanjang pada path,0.00912736935280797
+path_uppercase_ratio,Huruf kapital pada path,0.006482235200310243
+domain_hyphens,Tanda hubung pada nama domain,0.005863179520788738
+path_hyphens,Tanda hubung pada path,0.004925923010572054
+domain_digits,Angka pada nama domain,0.004531943012189003
+query_entropy,Keragaman karakter parameter,0.004506435779260452
+query_digit_ratio,Proporsi angka pada parameter,0.003606366049890615
+query_params,Jumlah parameter URL,0.002201119385911928
+query_percent,Encoding persen pada parameter,0.0006694048846353932
+percent_count,Jumlah simbol persen,0.0006690608407407126
+at_count,Jumlah simbol @,8.930944476014701e-05
+embedded_url_count,URL lain di dalam URL,6.295237305433451e-05
+sub_longest,Bagian subdomain terpanjang,4.893140991528829e-05
+last_segment_len,Panjang bagian akhir jalur,4.71392422914505e-05
+domain_repeated,Pengulangan domain dalam URL,2.0712772481450277e-05
+repeated_punctuation,Tanda pemisah yang berulang,7.917375614245733e-06
+sub_letters,Subdomain hanya berisi huruf,6.617422526081403e-06
+host_within_path,Teks mirip domain dalam jalur atau parameter,6.133978565533956e-06
+first_segment_len,Panjang bagian awal jalur,3.573126159608364e-06
+security_path,Kata akses pada jalur atau parameter,1.0009664886941511e-06
+large_token,Rangkaian huruf dan angka terpanjang,6.200046821807822e-07
+sub_hyphens,Tanda hubung pada subdomain,3.677526644120614e-07
+login_segment,Bagian jalur terkait masuk akun,3.4685902452717227e-07
+security_host,Kata akses pada nama host,1.6876337273667256e-07
+sub_digits,Angka dalam subdomain,1.5440815089580913e-07
+hostname_underscores,Garis bawah pada hostname,0.0
+hostname_is_ip,Host berupa alamat IP,0.0
+explicit_port,Port tertulis dalam URL,0.0
+has_userinfo,Informasi pengguna sebelum @,0.0
+binary_extension,Ekstensi berkas unduhan,0.0
+nonstandard_port,Port selain 80 atau 443,0.0
+punycode,Domain dengan representasi IDN,0.0
+domain_appears_in_sub,Nama domain juga ada di subdomain,0.0
+sub_suffix_token,Subdomain menyerupai akhiran domain lain,0.0
+domain_in_rest,Nama domain di jalur atau parameter,0.0
+query_embedded,Tautan dalam parameter,0.0
+percent_escapes,Kode penyandian persen,0.0

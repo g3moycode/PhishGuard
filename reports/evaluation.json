@@ -1,0 +1,29 @@
+{
+  "active_model": "V6 • BRF + portal akademik",
+  "feature_count": 255,
+  "train_rows": 587469,
+  "validation_rows": 123762,
+  "test_rows": 120263,
+  "model_version": "6 • BRF dan portal akademik",
+  "domain_overlap_count": 0,
+  "threshold": 0.3,
+  "dataset_sources": [
+    "PhiUSIIL (UCI)",
+    "Malicious URLs (Kaggle), termasuk label PhishStorm yang dikoreksi",
+    "LegitPhish",
+    "PhreshPhish (TRAIN)"
+  ],
+  "test_status": "Data uji internal dan sampel tambahan pernah dipakai pada versi sebelumnya. Hasil ini membandingkan konfigurasi pada data yang sama. Kinerja pada tautan baru bisa berbeda.",
+  "limitations": [
+    "Pada uji internal, peringatan palsu naik dari 548 di V5 dengan batas 60 menjadi 1.764 di V6. Phishing yang terlewat turun dari 3.313 menjadi 2.337.",
+    "Pada 6.955 URL uji tambahan, akurasi V6 mencapai 89,68%. Dari 14 URL yang dinilai dengan dua model, satu-satunya contoh phishing lolos.",
+    "Hanya ada 19 contoh ac.id pada uji internal. Satu tautan sah salah ditandai dan satu phishing terlewat.",
+    "Hasil untuk beranda dan halaman login bisa berbeda karena susunan URL juga berbeda. Model tidak memeriksa isi halaman."
+  ],
+  "methodology": "BRF umum memakai 255 kolom dan 144 putaran. BRF akademik memakai 70 kolom dan 160 putaran. Keduanya memakai tiga pohon per putaran melalui XGBoost. Dari 11.291 URL latih akademik, 2.590 contoh yang memenuhi syarat portal diberi bobot latih 12 kali, untuk kedua kelas. Pada portal yang memenuhi syarat, kedua margin digabung sama rata sebelum fungsi sigmoid. Batas 30 dari 100 ditentukan sebagai kebijakan peringatan. Konfigurasi dipilih melalui pemeriksaan beranda, F1 validasi portal dan kesalahan validasi silang berdasarkan domain.",
+  "academic_features": 70,
+  "academic_rows": 11291,
+  "size_bytes": 20059884,
+  "extra_sample": "Sebanyak 6.955 URL tersisa setelah penyaringan baris ke-25.001 hingga 45.000 dari bagian uji PhreshPhish. Domain yang sama dengan data pengembangan, sumber UCI atau sampel sebelumnya dikeluarkan. Sampel urut ini tidak mewakili seluruh internet.",
+  "portal_limit": "Di antara 527 URL uji internal yang memakai dua model, V5 dengan batas 30 menandai tujuh URL sah. V6 menandai tiga. Keduanya mendeteksi dua contoh phishing dalam kelompok kecil tersebut."
+}

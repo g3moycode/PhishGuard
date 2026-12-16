@@ -1,69 +1,68 @@
+"""PhishGuard V7 interface. Run with python -m streamlit run app.py."""
+from __future__ import annotations
+import base64
 from pathlib import Path
-from urllib.parse import urlsplit
 
-import pandas as pd
 import streamlit as st
-from joblib import load
-from xgboost import DMatrix
+from engine import load_engine
+from presenter import analyse, reports
 
-from features import extract_features
+ROOT = Path(__file__).resolve().parent
+ASSETS = ROOT / 'assets'
+st.set_page_config(page_title="PhishGuard · Deteksi phishing", page_icon=str(ASSETS/'mark.svg'),
+                   layout="wide", initial_sidebar_state="collapsed")
 
 
-st.title("PhishGuard")
-url = st.text_input("Masukkan URL", placeholder="https://example.com")
+@st.cache_resource(show_spinner=False)
+def prepared(version):
+    model = load_engine(ROOT)
+    return model, reports(model)
 
-if st.button("Cek URL"):
-    url = url.strip()
 
+def file(name):
+    return (ROOT / name).read_text(encoding='utf-8')
+
+
+@st.cache_data(show_spinner=False)
+def shell(version):
+    fonts = ""
+    for name, weight in [('jakarta','200 800'),('inter','100 900'),('plex','500')]:
+        raw = base64.b64encode((ASSETS / (name+'.woff2')).read_bytes()).decode('ascii')
+        fonts += ("@font-face{font-family:pg-"+name+";src:url(data:font/woff2;base64,"+raw+
+                  ") format('woff2');font-style:normal;font-weight:"+weight+";font-display:swap;}")
+    return fonts + file("shell.css")
+
+
+def handle_request():
+    # Streamlit trigger values are transient. Persist only the summary in session memory.
+    event = st.session_state.get("pg_web", {}).get("scan") or {}
+    if not isinstance(event, dict):
+        return
+    token = str(event.get("id",""))[:64]
+    if event.get("op") == "reset":
+        st.session_state.pop("pg_reply", None)
+        return
+    if event.get("op") != "analyse" or not isinstance(event.get("text"), str):
+        return
+    reply = {"id": token}
     try:
-        parsed = urlsplit(url)
-        valid_url = (
-            parsed.scheme in {"http", "https"}
-            and bool(parsed.hostname)
-            and not any(char.isspace() for char in url)
-        )
-    except ValueError:
-        valid_url = False
+        reply["result"] = analyse(engine, event["text"])
+    except ValueError as exc:
+        reply["error"] = str(exc)
+    except Exception:
+        reply["error"] = "Pemeriksaan belum selesai. Muat ulang halaman dan coba lagi."
+    st.session_state["pg_reply"] = reply
 
-    if not valid_url:
-        st.warning("Masukkan URL lengkap, misalnya https://example.com.")
-    else:
-        model = load(Path(__file__).with_name("phishguard_weighted.joblib"))
-        features = pd.DataFrame([extract_features(url)])
-        prediction = model.predict(features)[0]
-        has_path_or_query = parsed.path not in ("", "/") or bool(parsed.query)
 
-        if prediction == 0 and has_path_or_query:
-            st.warning(
-                "Perlu verifikasi. Model memberi skor tinggi, tetapi data latih "
-                "masih punya sedikit contoh URL sah dengan path atau parameter."
-            )
-        elif prediction == 0:
-            st.warning("Prediksi model: terindikasi phishing")
-        else:
-            st.info("Prediksi model: risiko lebih rendah")
-
-        phishing_column = list(model.classes_).index(0)
-        phishing_score = model.predict_proba(features)[0, phishing_column]
-        st.write(f"Skor phishing dari model: {phishing_score:.1%}")
-
-        feature_names = {
-            "url_length": "Panjang URL",
-            "uses_https": "Penggunaan HTTPS",
-            "hostname_length": "Panjang nama host",
-            "hostname_is_ip": "Host berupa alamat IP",
-            "contains_at": "Ada karakter @",
-        }
-        contributions = model.get_booster().predict(
-            DMatrix(features), pred_contribs=True
-        )[0, :-1]
-        chart = pd.DataFrame({
-            "Faktor": [feature_names[column] for column in features.columns],
-            "Kontribusi SHAP": -contributions,
-        })
-        chart = chart.sort_values("Kontribusi SHAP", key=abs, ascending=False)
-
-        st.subheader("Apa yang memengaruhi skor?")
-        st.bar_chart(chart, x="Faktor", y="Kontribusi SHAP", horizontal=True, sort=False)
-        st.caption("Ke kanan menaikkan skor phishing. Ke kiri menurunkan skor phishing.")
-        st.caption("Gunakan hasil ini sebagai perkiraan awal berdasarkan teks URL.")
+model_config = file('models/selection.json')
+engine, evidence = prepared(model_config)
+if st.session_state.get("pg_model") != engine.selection["tag"]:
+    st.session_state["pg_model"] = engine.selection["tag"]
+    st.session_state.pop("pg_reply", None)
+st.markdown("<style>"+shell((ROOT / 'shell.css').stat().st_mtime_ns)+"</style>",unsafe_allow_html=True)
+js = "\n".join(file(f) for f in ("icons.js","views.js","ui.js"))
+js = js.replace("/*BRAND_SVG*/",file("assets/mark.svg")).replace("/*HERO_SVG*/", file("assets/prism.svg"))
+view = st.components.v2.component("phishguard_v7", html='<div id="phishguard"></div>',
+                                  css=file("styles.css"), js=js, isolate_styles=True)
+view(key="pg_web", data=dict(evidence=evidence, reply=st.session_state.get("pg_reply")),
+     on_scan_change=handle_request, height="content")
